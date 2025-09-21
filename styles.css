@@ -1,0 +1,358 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Main Header */
+.main-header {
+    background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+    padding: 2rem 1rem;
+    border-radius: 10px;
+    margin: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.main-header h1 {
+    color: white;
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.main-header p {
+    color: #e8f4fd;
+    margin: 0.5rem 0 0 0;
+    font-size: 1.1rem;
+}
+
+/* Main Layout */
+.main-layout {
+    display: flex;
+    gap: 1rem;
+    margin: 1rem;
+    min-height: 600px;
+}
+
+.left-panel {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.right-panel {
+    flex: 7;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Alert Sections */
+.alert-section h3 {
+    color: #2a5298;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.alert-panel {
+    background: linear-gradient(135deg, #2ed57380 0%, #26d36780 100%);
+    border: 2px solid #26d367;
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    animation: pulse 2s infinite;
+}
+
+.alert-panel.warning {
+    background: linear-gradient(135deg, #ffa50280 0%, #ff950080 100%);
+    border-color: #ff9500;
+}
+
+.alert-panel.critical {
+    background: linear-gradient(135deg, #ff475780 0%, #ff374280 100%);
+    border-color: #ff3742;
+}
+
+.alert-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.alert-panel h2 {
+    color: white;
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.alert-panel h4 {
+    color: white;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.alert-panel p {
+    color: white;
+    margin: 0.5rem 0 0 0;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Metric Cards */
+.metric-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-left: 5px solid #2a5298;
+    transition: transform 0.2s ease-in-out;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+}
+
+.weather-card {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    color: white;
+    border-left: 5px solid #0984e3;
+}
+
+.weather-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.weather-icon {
+    font-size: 2rem;
+    margin-right: 0.5rem;
+}
+
+.weather-header h4 {
+    margin: 0;
+    color: white;
+}
+
+.weather-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.weather-desc {
+    font-style: italic;
+    opacity: 0.9;
+    margin-top: 0.5rem;
+}
+
+/* Metrics Grid */
+.metrics-section h3 {
+    color: #2a5298;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.metric-card {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+}
+
+.metric-icon {
+    font-size: 2rem;
+    margin-right: 1rem;
+}
+
+.metric-content {
+    flex: 1;
+}
+
+.metric-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.25rem;
+}
+
+.metric-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2a5298;
+    margin-bottom: 0.25rem;
+}
+
+.metric-status {
+    font-size: 0.8rem;
+    color: #2ed573;
+    font-weight: 500;
+}
+
+.metric-status.warning {
+    color: #ffa502;
+}
+
+.metric-status.critical {
+    color: #ff4757;
+}
+
+/* Map Section */
+.map-section h3 {
+    color: #2a5298;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.map-container {
+    height: 500px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* Analytics Section */
+.analytics-section {
+    margin: 2rem 1rem;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.section-header h2 {
+    color: #2a5298;
+    font-size: 2rem;
+    margin: 0;
+}
+
+.section-header p {
+    color: #666;
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.chart-container {
+    background: white;
+    padding: 1rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    animation: fadeIn 0.6s ease-out;
+}
+
+.chart-container h4 {
+    color: #2a5298;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 300px !important;
+}
+
+/* Table Section */
+.table-section {
+    margin: 2rem 1rem;
+}
+
+.table-container {
+    background: white;
+    padding: 1rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow-x: auto;
+}
+
+#sensor-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+#sensor-table th,
+#sensor-table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+#sensor-table th {
+    background-color: #f8f9fa;
+    color: #2a5298;
+    font-weight: 600;
+}
+
+#sensor-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .main-layout {
+        flex-direction: column;
+    }
+    
+    .charts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .main-header h1 {
+        font-size: 2rem;
+    }
+    
+    .main-header p {
+        font-size: 1rem;
+    }
+}

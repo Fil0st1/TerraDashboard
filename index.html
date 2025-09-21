@@ -1,10 +1,163 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0; url=https://6d55b019fb6b.ngrok-free.app" />
-    <title>Redirecting…</title>
-  </head>
-  <body>
-    <p>Redirecting to the live TerraShield demo…</p>
-  </body>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraShield Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Main Header -->
+    <div class="main-header">
+        <h1>🌄 TerraShield Dashboard</h1>
+        <p>Real-time Landslide Monitoring & Early Warning System</p>
+    </div>
+
+    <!-- Main Layout: Left Panel + Map -->
+    <div class="main-layout">
+        <!-- Left Panel (30%) -->
+        <div class="left-panel">
+            <!-- Real-time Alert Panel -->
+            <div class="alert-section">
+                <h3>🚨 Real-Time Alerts</h3>
+                <div id="real-time-alert" class="alert-panel">
+                    <div class="alert-icon">✅</div>
+                    <h2>NORMAL</h2>
+                    <p>All sensors within safe range</p>
+                </div>
+            </div>
+
+            <!-- Prediction Alert Panel -->
+            <div class="alert-section">
+                <h3>🔮 Prediction Alerts</h3>
+                <div id="prediction-alert" class="alert-panel">
+                    <div class="alert-icon">✅</div>
+                    <h4>No rainfall alerts</h4>
+                    <p>Next 5 days clear</p>
+                </div>
+            </div>
+
+            <!-- Weather Forecast Panel -->
+            <div class="alert-section">
+                <h3>🌤 Weather Forecast</h3>
+                <div id="weather-card" class="metric-card weather-card">
+                    <div class="weather-header">
+                        <span class="weather-icon">🌤️</span>
+                        <h4 id="city-name">Mumbai</h4>
+                    </div>
+                    <div class="weather-grid">
+                        <div><strong>🌡️ Temp:</strong> <span id="temp">28°C</span></div>
+                        <div><strong>💧 Humidity:</strong> <span id="humidity">65%</span></div>
+                        <div><strong>🌬️ Wind:</strong> <span id="wind">5 m/s</span></div>
+                        <div><strong>🌧️ Rain:</strong> <span id="rain">0 mm</span></div>
+                    </div>
+                    <div class="weather-desc" id="weather-desc">Partly Cloudy</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel (70%) -->
+        <div class="right-panel">
+            <!-- Key Metrics Cards -->
+            <div class="metrics-section">
+                <h3>📊 Key Metrics</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">💧</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Moisture</div>
+                            <div class="metric-value" id="moisture-value">0.0%</div>
+                            <div class="metric-status" id="moisture-status">Normal</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🌡️</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Temperature</div>
+                            <div class="metric-value" id="temp-value">0.0°C</div>
+                            <div class="metric-status">Normal</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">📐</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Tilt</div>
+                            <div class="metric-value" id="tilt-value">0.0°</div>
+                            <div class="metric-status" id="tilt-status">Normal</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">📳</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Vibration</div>
+                            <div class="metric-value" id="vibration-value">0.0g</div>
+                            <div class="metric-status" id="vibration-status">Normal</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="map-section">
+                <h3>📍 Node Location</h3>
+                <div id="map" class="map-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sensor Analytics Section -->
+    <div class="analytics-section">
+        <div class="section-header">
+            <h2>📊 Sensor Analytics</h2>
+            <p>Real-time sensor data visualization</p>
+        </div>
+        
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h4>💧 Moisture</h4>
+                <canvas id="moisture-chart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h4>🌡️ Temperature</h4>
+                <canvas id="temperature-chart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h4>📐 Tilt</h4>
+                <canvas id="tilt-chart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h4>📳 Vibration</h4>
+                <canvas id="vibration-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sensor Data Table -->
+    <div class="table-section">
+        <div class="section-header">
+            <h2>📋 Sensor Data Table</h2>
+            <p>Detailed sensor readings over time</p>
+        </div>
+        <div class="table-container">
+            <table id="sensor-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Moisture (%)</th>
+                        <th>Temperature (°C)</th>
+                        <th>Tilt (°)</th>
+                        <th>Vibration (g)</th>
+                    </tr>
+                </thead>
+                <tbody id="sensor-table-body">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
 </html>
